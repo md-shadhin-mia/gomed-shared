@@ -1,0 +1,46 @@
+server:
+  port: 8080
+  host: "localhost"
+  read_timeout: 30
+  write_timeout: 30
+  cors:
+    allowed_origins:
+      - "http://localhost:3000"
+      - "https://myapp.com"
+    allowed_methods:
+      - "GET"
+      - "POST"
+      - "PUT"
+      - "DELETE"
+    allowed_headers:
+      - "Content-Type"
+      - "Authorization"
+      - "X-Requested-With"
+
+database:
+  host: "localhost"
+  port: 5432
+  name: "myapp_db"
+  user: "db_user"
+  password: "db_password"
+  sslmode: "disable"
+  type: "postgres"
+
+logger:
+  level: "info"
+  format: "json"
+  output_path: "stdout"
+
+jwt:
+  secret: "my-secret-key"
+  expiration_hours: 24
+  refresh_secret: "my-refresh-secret-key"
+  refresh_expiration_hours: 168
+
+messaging:
+  rabbitmq:
+    url: "amqp://guest:guest@localhost:5672/"
+  kafka:
+    brokers:
+      - "localhost:9092"
+    group_id: "my-group"
